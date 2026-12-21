@@ -3,11 +3,15 @@ import { useState } from 'react';
 
 function TaskList({ tasks, onToggleTask, onDeleteTask }) {
   const [filter, setFilter] = useState('Semua');
+  const [search, setSearch] = useState('');
 
   const filteredTasks = tasks.filter((task) => {
-    if (filter === 'Aktif') return !task.completed;
-    if (filter === 'Selesai') return task.completed;
-    return true;
+    const matchFilter =
+      filter === 'Semua' ||
+      (filter === 'Aktif' && !task.completed) ||
+      (filter === 'Selesai' && task.completed);
+    const matchSearch = task.title.toLowerCase().includes(search.toLowerCase());
+    return matchFilter && matchSearch;
   });
 
   const completedCount = tasks.filter((t) => t.completed).length;
@@ -30,6 +34,17 @@ function TaskList({ tasks, onToggleTask, onDeleteTask }) {
         <span style={{ fontSize: '13px', color: '#4B5563' }}>
           {completedCount} dari {tasks.length} selesai
         </span>
+      </div>
+
+      <div style={{ marginTop: '12px' }}>
+        <input
+          className="input"
+          style={{ width: '100%' }}
+          type="text"
+          placeholder="Cari judul tugas..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
       </div>
 
       {filteredTasks.length === 0 ? (

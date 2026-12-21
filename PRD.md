@@ -14,6 +14,7 @@ Membangun aplikasi manajemen tugas praktikum berbasis React untuk mencatat tugas
 ### Iterasi 2: `src/components/TaskList.jsx` (Fitur Lanjutan via Pull Request)
 - Menerima props: `tasks`, `onToggleTask`, dan `onDeleteTask`.
 - Menyediakan 3 tombol filter lokal: `"Semua"`, `"Aktif"`, dan `"Selesai"`.
+- Menyediakan input pencarian tugas (*Search Bar*) berdasarkan judul tugas (`title`).
 - Menampilkan badge warna prioritas (`Tinggi` merah, `Sedang` kuning, `Rendah` hijau).
 - Menampilkan pesan informatif jika daftar tugas pada filter tersebut kosong.
 
